@@ -10,8 +10,8 @@
 #   EC2_APP_DIR  - Path to the cloned repository on the server (defaults to ~/stock-management)
 #
 # Server prerequisite:
-#   Clone this repository into EC2_APP_DIR and create a production .env file there
-#   (based on .env.example) with a strong JWT_SECRET before the first deployment.
+#   Clone this repository into EC2_APP_DIR and ensure a production .env file exists there
+#   with a strong JWT_SECRET before the first deployment.
 
 name: CI/CD Deploy
 
@@ -65,9 +65,15 @@ jobs:
 
       - name: Validate Docker Compose configuration
         run: |
-          cp .env.example .env
+          CREATED_ENV=0
+          if [ ! -f .env ]; then
+            printf 'NODE_ENV=production\nPORT=5000\nMONGO_URI=mongodb://mongo:27017/stock_management\nJWT_SECRET=ci-validation-placeholder\n' > .env
+            CREATED_ENV=1
+          fi
           docker compose -f docker-compose.prod.yml config --quiet
-          rm -f .env
+          if [ "$CREATED_ENV" -eq 1 ]; then
+            rm -f .env
+          fi
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

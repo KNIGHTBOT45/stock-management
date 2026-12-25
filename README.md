@@ -41,7 +41,7 @@ A full-stack business inventory and stock management web application built with 
 │   ├── tests/                  # Unit tests (node:test)
 │   ├── Dockerfile
 │   └── .dockerignore
-├── .env.example
+├── .env
 ├── .dockerignore
 ├── .gitignore
 ├── compose.yaml
@@ -50,10 +50,7 @@ A full-stack business inventory and stock management web application built with 
 
 ## Quick Start with Docker
 
-1. Copy `.env.example` to `.env` and set a strong `JWT_SECRET`:
-   ```bash
-   cp .env.example .env
-   ```
+1. Create or update `.env` and set a strong `JWT_SECRET` (do not commit real secrets to Git).
 2. Build and start MongoDB, the API server, and the Nginx frontend:
    ```bash
    docker compose up --build -d
